@@ -1,0 +1,9 @@
+com\guna\questionservice\config\WebClientConfig.class
+com\guna\questionservice\entity\Question.class
+com\guna\questionservice\QuestionServiceApplication.class
+com\guna\questionservice\repository\QuestionRepository.class
+com\guna\questionservice\controller\QuestionController.class
+com\guna\questionservice\controller\ResultController.class
+com\guna\questionservice\config\SecurityConfig.class
+com\guna\questionservice\controller\QuizController.class
+com\guna\questionservice\entity\UserAnswer.class

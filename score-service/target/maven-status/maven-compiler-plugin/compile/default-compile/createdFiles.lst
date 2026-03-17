@@ -1,0 +1,7 @@
+com\guna\scoreservice\ScoreServiceApplication.class
+com\guna\scoreservice\repository\ScoreRepository.class
+com\guna\scoreservice\controller\ScoreController.class
+com\guna\scoreservice\entity\UserAnswer.class
+com\guna\scoreservice\repository\UserAnswerRepository.class
+com\guna\scoreservice\entity\Score.class
+com\guna\scoreservice\config\SecurityConfig.class

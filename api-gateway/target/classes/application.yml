@@ -1,0 +1,64 @@
+spring:
+  application:
+    name: api-gateway
+
+
+  cloud:
+    gateway:
+      # Global CORS for the entire gateway
+      globalcors:
+        cors-configurations:
+          '[/**]':
+            allowedOrigins:
+              - "http://localhost:5173"
+            allowedMethods:
+              - GET
+              - POST
+              - PUT
+              - DELETE
+              - OPTIONS
+            allowedHeaders: "*"
+            allowCredentials: true
+
+      routes:
+        # ── User Service ──────────────────────────────────────────────────
+        - id: user-service
+          uri: lb://user-service
+          predicates:
+            - Path=/api/auth/**
+
+        # ── Question Service ──────────────────────────────────────────────
+        - id: question-service-questions
+          uri: lb://question-service
+          predicates:
+            - Path=/api/questions/**
+
+        - id: question-service-quiz
+          uri: lb://question-service
+          predicates:
+            - Path=/api/quiz/**
+
+        - id: question-service-result
+          uri: lb://question-service
+          predicates:
+            - Path=/api/result/**
+
+        # ── Score Service ─────────────────────────────────────────────────
+        - id: score-service
+          uri: lb://score-service
+          predicates:
+            - Path=/api/scores/**
+
+server:
+  port: 8080
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health, info
+
+eureka:
+  client:
+    serviceUrl:
+      defaultZone: http://localhost:8761/eureka/
